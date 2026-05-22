@@ -4,13 +4,13 @@ pub mod identity;
 #[cfg(not(feature = "agent"))]
 mod no_agent;
 
+use crate::age::identity::get_identity;
+use crate::backend::{exit_status_to_result, output_to_result};
+use anyhow::anyhow;
 use std::io;
 use std::io::{Read, Write};
 use std::path::Path;
 use std::process::{Command, Stdio};
-
-use crate::age::identity::get_identity;
-use crate::backend::{exit_status_to_result, output_to_result};
 
 pub const RECIPIENT_FILE_NAME: &str = ".age-id";
 
@@ -47,4 +47,13 @@ pub fn decrypt(path: &Path) -> anyhow::Result<String> {
     drop(in_write);
     let output = child.wait_with_output()?;
     output_to_result(output)
+}
+
+pub fn assert_installed() -> anyhow::Result<()> {
+    let output = Command::new("age").arg("--version").output()?;
+    if !output.status.success() {
+        Err(anyhow!("age is not installed"))
+    } else {
+        Ok(())
+    }
 }

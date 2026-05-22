@@ -33,6 +33,7 @@ impl Backend {
 
     pub fn decrypt(path: &Path) -> anyhow::Result<String> {
         if is_age_encrypted(path)? {
+            age::assert_installed()?;
             age::decrypt(path)
         } else {
             gpg::decrypt(path)
