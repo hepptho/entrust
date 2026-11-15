@@ -107,6 +107,7 @@ impl<'p, 'c> InputDialog<'p, 'c> {
         spans
     }
 
+    /// Use the theme style as default and patch with the provided one
     fn inline_prompt_spans<'s>(&'s self, inline_prompt: Line<'s>) -> Vec<Span<'s>> {
         let prompt_line_style = inline_prompt.style;
         inline_prompt
