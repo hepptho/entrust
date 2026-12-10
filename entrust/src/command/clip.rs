@@ -1,5 +1,5 @@
 use crate::theme::color;
-use arboard::{Clipboard, SetExtLinux};
+use arboard::Clipboard;
 use clap::{Args, Subcommand};
 use color_print::cprintln;
 use std::borrow::Cow;
@@ -53,10 +53,7 @@ fn copy_stdin() -> anyhow::Result<()> {
 }
 
 fn copy_now(content: Cow<str>) -> anyhow::Result<()> {
-    Clipboard::new()?
-        .set()
-        .exclude_from_history()
-        .text(content)?;
+    Clipboard::new()?.set().text(content)?;
     Ok(())
 }
 
