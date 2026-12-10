@@ -1,5 +1,5 @@
 use crate::theme::color;
-use arboard::Clipboard;
+use arboard::{Clipboard, SetExtLinux};
 use clap::{Args, Subcommand};
 use color_print::cprintln;
 use std::borrow::Cow;
@@ -53,7 +53,10 @@ fn copy_stdin() -> anyhow::Result<()> {
 }
 
 fn copy_now(content: Cow<str>) -> anyhow::Result<()> {
-    Clipboard::new()?.set_text(content)?;
+    Clipboard::new()?
+        .set()
+        .exclude_from_history()
+        .text(content)?;
     Ok(())
 }
 
@@ -66,6 +69,7 @@ mod linux {
     pub fn copy_wait(content: Cow<str>) -> anyhow::Result<()> {
         Clipboard::new()?
             .set()
+            .exclude_from_history()
             .wait_until(Instant::now() + Duration::from_secs(5))
             .text(content)?;
         Ok(())
